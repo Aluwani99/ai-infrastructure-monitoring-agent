@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1017">
+  <meta name="theme-color" content="#ffffff">
   <title>Infrastructure Sentinel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
     <div class="brand"><div class="brand-icon">◈</div><span>sentinel<span class="brand-dot">.</span></span></div>
     <div class="nav-label">WORKSPACE</div>
     <a class="nav-item active" href="#"><span>◫</span> Overview</a>
+    <a class="nav-item" href="#servers"><span>◉</span> Servers</a>
     <a class="nav-item" href="#services"><span>⌘</span> Services</a>
     <a class="nav-item" href="#alerts"><span>⌁</span> Incidents <span class="nav-count" id="nav-count">0</span></a>
     <div class="sidebar-bottom">
@@ -33,6 +34,7 @@
         <article class="metric-card"><div class="card-top"><span>DISK SPACE</span><span class="metric-icon orange">▤</span></div><div class="metric-value"><strong id="disk">--</strong><span>%</span></div><div class="meter orange-meter"><i id="disk-meter"></i></div><div class="card-foot"><span id="disk-detail">Highest volume utilization</span><span id="disk-state" class="state">—</span></div></article>
         <article class="metric-card"><div class="card-top"><span>ACTIVE ALERTS</span><span class="metric-icon red">⌖</span></div><div class="metric-value"><strong id="alert-count">0</strong><span class="metric-caption">active</span></div><div class="alert-mini"><span class="alert-spark">↗</span><span id="alert-summary">No active incidents</span></div><div class="card-foot"><span>Across monitored signals</span><a href="#alerts">View feed <b>→</b></a></div></article>
       </div>
+      <section class="panel fleet-panel" id="servers"><div class="panel-heading"><div><h2>Monitored servers</h2><p>Central host and reporting Windows Server agents</p></div><span class="service-total" id="agent-count">0 / 0 online</span></div><div class="fleet-list" id="agent-list"><div class="empty-state">Waiting for the first agent heartbeat…</div></div></section>
       <div class="main-grid">
         <section class="panel chart-panel"><div class="panel-heading"><div><h2>Resource utilization</h2><p>CPU and memory over recent checks</p></div><div class="legend"><span><i class="legend-cpu"></i> CPU</span><span><i class="legend-memory"></i> Memory</span></div></div><div class="chart-wrap"><div class="y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg id="chart" viewBox="0 0 700 220" preserveAspectRatio="none" aria-label="CPU and memory utilization chart"><defs><linearGradient id="cpuFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9a7bff" stop-opacity=".22"/><stop offset="100%" stop-color="#9a7bff" stop-opacity="0"/></linearGradient><linearGradient id="memFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#49b9f1" stop-opacity=".14"/><stop offset="100%" stop-color="#49b9f1" stop-opacity="0"/></linearGradient></defs><path id="cpu-area" class="area cpu-area"></path><path id="memory-area" class="area memory-area"></path><path id="cpu-line" class="line cpu-line"></path><path id="memory-line" class="line memory-line"></path></svg></div></div><div class="x-axis"><span>Oldest</span><span>Recent checks</span><span>Now</span></div></section>
         <section class="panel uptime-panel" id="services"><div class="panel-heading"><div><h2>Service availability</h2><p>Configured health checks only</p></div><span class="service-total" id="service-total">0</span></div><div id="service-list" class="service-list"><div class="empty-state">Waiting for the first health check…</div></div><div class="panel-bottom"><span>Database checks test TCP reachability</span><span id="healthy-total">0 / 0 healthy</span></div></section>

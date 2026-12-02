@@ -34,6 +34,25 @@ function renderServices(targets) {
       <span class="service-detail" title="${escapeHtml(target.detail)}">${escapeHtml(target.detail)}</span>
     </div>`).join("") : '<div class="empty-state">No targets configured. Add probes in .env to monitor services.</div>';
 }
+function renderAgents(agents) {
+  const online = agents.filter(agent => agent.status === "online").length;
+  $("agent-count").textContent = `${online} / ${agents.length} online`;
+  $("agent-list").innerHTML = agents.length ? agents.map(agent => {
+    const metrics = agent.metrics || {};
+    const diskPercent = Math.max(0, ...(metrics.disks || []).map(disk => disk.used_percent));
+    const lastSeen = agent.last_seen ? new Date(agent.last_seen).toLocaleTimeString() : "No heartbeat";
+    return `
+      <div class="fleet-row">
+        <div class="fleet-host"><b>${escapeHtml(agent.hostname)}</b><small>${escapeHtml(agent.agent_id)}</small></div>
+        <span class="fleet-status ${agent.status === "online" ? "online" : "offline"}"><i></i>${escapeHtml(agent.status)}</span>
+        <span class="fleet-metric">CPU <b>${Math.round(metrics.cpu_percent ?? 0)}%</b></span>
+        <span class="fleet-metric">Memory <b>${Math.round(metrics.memory_percent ?? 0)}%</b></span>
+        <span class="fleet-metric">Disk <b>${Math.round(diskPercent)}%</b></span>
+        <span class="fleet-event">${escapeHtml(agent.event_log_status || "waiting")} logs</span>
+        <span class="fleet-seen">${escapeHtml(lastSeen)}</span>
+      </div>`;
+  }).join("") : '<div class="empty-state">No reporting agents yet. Configure a central URL and token on each Windows Server.</div>';
+}
 function renderAlerts(alerts) {
   const active = alerts.filter(alert => alert.status === "active");
   $("alert-count").textContent = active.length;
@@ -43,7 +62,7 @@ function renderAlerts(alerts) {
   $("alert-list").innerHTML = alerts.length ? alerts.slice(0, 12).map(alert => `
     <div class="alert-row">
       <div class="alert-mark ${escapeHtml(alert.kind)}">${alert.status === "resolved" ? "✓" : alert.kind === "windows_event" ? "⌘" : "!"}</div>
-      <div><div class="alert-title">${escapeHtml(alert.title)}</div><div class="alert-time">${new Date(alert.created_at).toLocaleString()}</div></div>
+      <div><div class="alert-title">${alert.hostname ? `${escapeHtml(alert.hostname)} · ` : ""}${escapeHtml(alert.title)}</div><div class="alert-time">${new Date(alert.created_at).toLocaleString()}</div></div>
       <div class="alert-detail">${escapeHtml(alert.detail)}</div>
       <div class="resolved-badge">${alert.status === "resolved" ? "RESOLVED" : alert.status === "observed" ? "OBSERVED" : "ACTIVE"}</div>
       <div class="alert-analysis">${escapeHtml(alert.analysis || "")}</div>
@@ -71,6 +90,7 @@ async function loadStatus() {
     setMetric("disk", "disk-meter", "disk-state", maxDisk);
     $("disk-detail").textContent = disks.length ? `${disks.find(disk => disk.used_percent === maxDisk).name} · highest volume` : "No accessible volumes";
     drawChart(data.history || []);
+    renderAgents(data.agents || []);
     renderServices(data.targets || []);
     renderAlerts(data.alerts || []);
     const eventStatus = $("event-log-status");

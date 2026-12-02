@@ -27,6 +27,9 @@ class Settings:
     api_timeout: float
     openai_api_key: str | None
     openai_model: str
+    agent_ingest_token: str | None
+    central_api_url: str | None
+    agent_id: str | None
     databases: list[dict[str, Any]]
     apis: list[dict[str, Any]]
     applications: list[dict[str, Any]]
@@ -42,6 +45,9 @@ class Settings:
             api_timeout=max(1.0, float(os.getenv("API_TIMEOUT_SECONDS", "5"))),
             openai_api_key=os.getenv("OPENAI_API_KEY") or None,
             openai_model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            agent_ingest_token=os.getenv("AGENT_INGEST_TOKEN") or None,
+            central_api_url=os.getenv("CENTRAL_API_URL") or None,
+            agent_id=os.getenv("AGENT_ID") or None,
             databases=_json_list("MONITOR_DATABASES"),
             apis=_json_list("MONITOR_APIS"),
             applications=_json_list("MONITOR_APPLICATIONS"),
