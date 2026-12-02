@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infra-sentinel"
+version = "0.1.0"
+description = "Windows-oriented infrastructure monitoring MVP with AI-assisted incident analysis"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "httpx>=0.27",
+  "openai>=1.30",
+  "psutil>=5.9",
+  "python-dotenv>=1.0",
+  "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
