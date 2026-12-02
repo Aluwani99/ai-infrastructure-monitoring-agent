@@ -101,12 +101,15 @@ async def status():
         })
         targets.extend({
             **target,
+            "agent_id": agent_id,
             "id": f"{agent_id}:{target.get('id', '')}",
             "name": f"{hostname} · {target.get('name', 'Target')}",
             "healthy": target.get("healthy", False) and online,
             "detail": target.get("detail", "") if online else "Agent has stopped reporting",
         } for target in report["targets"])
-        events.extend({**event, "hostname": hostname} for event in report["events"])
+        events.extend({
+            **event, "agent_id": agent_id, "hostname": hostname,
+        } for event in report["events"])
 
     alerts = list(monitor.alerts) + list(remote_alerts.values())
     alerts.sort(key=lambda alert: alert.get("created_at", ""), reverse=True)
@@ -136,7 +139,10 @@ async def receive_agent_report(
     for alert in report.alerts:
         alert_key = f"{report.agent_id}:{alert.get('id', '')}"
         existing = remote_alerts.get(alert_key)
-        stored = {**alert, "id": alert_key, "hostname": report.hostname}
+        stored = {
+            **alert, "id": alert_key, "agent_id": report.agent_id,
+            "hostname": report.hostname,
+        }
         if existing:
             stored["analysis"] = existing["analysis"]
         elif alert.get("status") in {"active", "observed"} and settings.openai_api_key:

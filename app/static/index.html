@@ -14,8 +14,8 @@
   <aside class="sidebar">
     <div class="brand"><div class="brand-icon">◈</div><span>sentinel<span class="brand-dot">.</span></span></div>
     <div class="nav-label">WORKSPACE</div>
-    <a class="nav-item active" href="#"><span>◫</span> Overview</a>
-    <a class="nav-item" href="#servers"><span>◉</span> Servers</a>
+    <a class="nav-item active" id="nav-overview" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav-item" id="nav-servers" href="#servers"><span>◉</span> Servers</a>
     <a class="nav-item" href="#services"><span>⌘</span> Services</a>
     <a class="nav-item" href="#alerts"><span>⌁</span> Incidents <span class="nav-count" id="nav-count">0</span></a>
     <div class="sidebar-bottom">
@@ -24,22 +24,73 @@
     </div>
   </aside>
   <main>
-    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="live"><i></i> LIVE MONITORING</span><span class="divider"></span><span class="last-updated">Updated <b id="updated">--</b></span><button class="icon-button" title="Refresh" onclick="loadStatus()">↻</button></div></header>
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb">Workspace <span>/</span> Overview</div>
+      <div class="top-actions">
+        <span class="live"><i></i> LIVE MONITORING</span>
+        <span class="divider"></span>
+        <span class="last-updated">Updated <b id="updated">--</b></span>
+        <button class="icon-button" title="Refresh" onclick="loadStatus()">↻</button>
+      </div>
+    </header>
     <section class="content">
-      <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> INFRASTRUCTURE HEALTH</div><h1>Good morning, <span>team.</span></h1><p class="subheading">A live view of your infrastructure. Stay ahead of what's next.</p></div><div class="host-chip"><span class="host-icon">▣</span><div><small>MONITORING HOST</small><b id="hostname">Discovering...</b></div></div></div>
-      <div class="overview-row"><h2>System overview</h2><span class="refresh-meta"><span class="tiny-pulse"></span> Refreshes every <b id="interval">30</b>s</span></div>
-      <div class="metrics-grid">
-        <article class="metric-card"><div class="card-top"><span>CPU USAGE</span><span class="metric-icon purple">⌁</span></div><div class="metric-value"><strong id="cpu">--</strong><span>%</span></div><div class="meter"><i id="cpu-meter"></i></div><div class="card-foot"><span>Processor utilization</span><span id="cpu-state" class="state">—</span></div></article>
-        <article class="metric-card"><div class="card-top"><span>MEMORY</span><span class="metric-icon blue">▥</span></div><div class="metric-value"><strong id="memory">--</strong><span>%</span></div><div class="meter blue-meter"><i id="memory-meter"></i></div><div class="card-foot"><span id="memory-detail">Memory utilization</span><span id="memory-state" class="state">—</span></div></article>
-        <article class="metric-card"><div class="card-top"><span>DISK SPACE</span><span class="metric-icon orange">▤</span></div><div class="metric-value"><strong id="disk">--</strong><span>%</span></div><div class="meter orange-meter"><i id="disk-meter"></i></div><div class="card-foot"><span id="disk-detail">Highest volume utilization</span><span id="disk-state" class="state">—</span></div></article>
-        <article class="metric-card"><div class="card-top"><span>ACTIVE ALERTS</span><span class="metric-icon red">⌖</span></div><div class="metric-value"><strong id="alert-count">0</strong><span class="metric-caption">active</span></div><div class="alert-mini"><span class="alert-spark">↗</span><span id="alert-summary">No active incidents</span></div><div class="card-foot"><span>Across monitored signals</span><a href="#alerts">View feed <b>→</b></a></div></article>
-      </div>
-      <section class="panel fleet-panel" id="servers"><div class="panel-heading"><div><h2>Monitored servers</h2><p>Central host and reporting Windows Server agents</p></div><span class="service-total" id="agent-count">0 / 0 online</span></div><div class="fleet-list" id="agent-list"><div class="empty-state">Waiting for the first agent heartbeat…</div></div></section>
-      <div class="main-grid">
-        <section class="panel chart-panel"><div class="panel-heading"><div><h2>Resource utilization</h2><p>CPU and memory over recent checks</p></div><div class="legend"><span><i class="legend-cpu"></i> CPU</span><span><i class="legend-memory"></i> Memory</span></div></div><div class="chart-wrap"><div class="y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg id="chart" viewBox="0 0 700 220" preserveAspectRatio="none" aria-label="CPU and memory utilization chart"><defs><linearGradient id="cpuFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9a7bff" stop-opacity=".22"/><stop offset="100%" stop-color="#9a7bff" stop-opacity="0"/></linearGradient><linearGradient id="memFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#49b9f1" stop-opacity=".14"/><stop offset="100%" stop-color="#49b9f1" stop-opacity="0"/></linearGradient></defs><path id="cpu-area" class="area cpu-area"></path><path id="memory-area" class="area memory-area"></path><path id="cpu-line" class="line cpu-line"></path><path id="memory-line" class="line memory-line"></path></svg></div></div><div class="x-axis"><span>Oldest</span><span>Recent checks</span><span>Now</span></div></section>
-        <section class="panel uptime-panel" id="services"><div class="panel-heading"><div><h2>Service availability</h2><p>Configured health checks only</p></div><span class="service-total" id="service-total">0</span></div><div id="service-list" class="service-list"><div class="empty-state">Waiting for the first health check…</div></div><div class="panel-bottom"><span>Database checks test TCP reachability</span><span id="healthy-total">0 / 0 healthy</span></div></section>
-      </div>
-      <section class="panel alerts-panel" id="alerts"><div class="panel-heading"><div><h2>Incident feed</h2><p>Thresholds, unusual trends and Windows event signals</p></div><div class="feed-controls"><span class="ai-status" id="event-log-status"><i></i> Windows logs: checking</span><span class="ai-status" id="ai-status"><i></i> AI analysis off</span><span class="feed-count" id="feed-count">0 EVENTS</span></div></div><div class="alert-list" id="alert-list"><div class="empty-state">No incidents detected. Your infrastructure looks calm.</div></div></section>
+      <section id="overview-page">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> INFRASTRUCTURE HEALTH</div>
+            <h1>Good morning, <span>team.</span></h1>
+            <p class="subheading">A live view of your infrastructure. Stay ahead of what's next.</p>
+          </div>
+          <div class="host-chip"><span class="host-icon">▣</span><div><small>MONITORING HOST</small><b id="hostname">Discovering...</b></div></div>
+        </div>
+        <div class="overview-row"><h2>System overview</h2><span class="refresh-meta"><span class="tiny-pulse"></span> Refreshes every <b id="interval">30</b>s</span></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="card-top"><span>CPU USAGE</span><span class="metric-icon purple">⌁</span></div><div class="metric-value"><strong id="cpu">--</strong><span>%</span></div><div class="meter"><i id="cpu-meter"></i></div><div class="card-foot"><span>Processor utilization</span><span id="cpu-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>MEMORY</span><span class="metric-icon blue">▥</span></div><div class="metric-value"><strong id="memory">--</strong><span>%</span></div><div class="meter blue-meter"><i id="memory-meter"></i></div><div class="card-foot"><span id="memory-detail">Memory utilization</span><span id="memory-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>DISK SPACE</span><span class="metric-icon orange">▤</span></div><div class="metric-value"><strong id="disk">--</strong><span>%</span></div><div class="meter orange-meter"><i id="disk-meter"></i></div><div class="card-foot"><span id="disk-detail">Highest volume utilization</span><span id="disk-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>ACTIVE ALERTS</span><span class="metric-icon red">⌖</span></div><div class="metric-value"><strong id="alert-count">0</strong><span class="metric-caption">active</span></div><div class="alert-mini"><span class="alert-spark">↗</span><span id="alert-summary">No active incidents</span></div><div class="card-foot"><span>Across monitored signals</span><a href="#alerts">View feed <b>→</b></a></div></article>
+        </div>
+        <section class="panel fleet-panel" id="servers">
+          <div class="panel-heading"><div><h2>Monitored servers</h2><p>Select a server to open its workspace</p></div><span class="service-total" id="agent-count">0 / 0 online</span></div>
+          <div class="fleet-list" id="agent-list"><div class="empty-state">Waiting for the first agent heartbeat…</div></div>
+        </section>
+        <section class="panel uptime-panel overview-services" id="services">
+          <div class="panel-heading"><div><h2>Service availability</h2><p>Configured health checks only</p></div><span class="service-total" id="service-total">0</span></div>
+          <div id="service-list" class="service-list"><div class="empty-state">Waiting for the first health check…</div></div>
+          <div class="panel-bottom"><span>Database checks test TCP reachability</span><span id="healthy-total">0 / 0 healthy</span></div>
+        </section>
+        <section class="panel alerts-panel" id="alerts">
+          <div class="panel-heading"><div><h2>Incident feed</h2><p>Thresholds, unusual trends and Windows event signals</p></div><div class="feed-controls"><span class="ai-status" id="event-log-status"><i></i> Windows logs: checking</span><span class="ai-status" id="ai-status"><i></i> AI analysis off</span><span class="feed-count" id="feed-count">0 EVENTS</span></div></div>
+          <div class="alert-list" id="alert-list"><div class="empty-state">No incidents detected. Your infrastructure looks calm.</div></div>
+        </section>
+      </section>
+      <section id="server-page" hidden>
+        <div class="detail-backrow"><a href="#servers">← All servers</a><span id="server-status" class="fleet-status"><i></i> WAITING</span></div>
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> SERVER WORKSPACE</div><h1 id="server-title">Server</h1><p id="server-subheading" class="subheading">Latest reported status and signals for this host.</p></div>
+          <div class="host-chip"><span class="host-icon">▣</span><div><small>LAST HEARTBEAT</small><b id="server-last-seen">Waiting...</b></div></div>
+        </div>
+        <div class="metrics-grid server-metrics-grid">
+          <article class="metric-card"><div class="card-top"><span>CPU USAGE</span><span class="metric-icon blue">⌁</span></div><div class="metric-value"><strong id="server-cpu">--</strong><span>%</span></div><div class="meter"><i id="server-cpu-meter"></i></div><div class="card-foot"><span>Processor utilization</span><span id="server-cpu-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>MEMORY</span><span class="metric-icon blue">▥</span></div><div class="metric-value"><strong id="server-memory">--</strong><span>%</span></div><div class="meter blue-meter"><i id="server-memory-meter"></i></div><div class="card-foot"><span id="server-memory-detail">Memory utilization</span><span id="server-memory-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>DISK SPACE</span><span class="metric-icon blue">▤</span></div><div class="metric-value"><strong id="server-disk">--</strong><span>%</span></div><div class="meter"><i id="server-disk-meter"></i></div><div class="card-foot"><span id="server-disk-detail">Highest volume utilization</span><span id="server-disk-state" class="state">—</span></div></article>
+          <article class="metric-card"><div class="card-top"><span>WINDOWS EVENT LOG</span><span class="metric-icon red">⌘</span></div><div class="metric-value server-log-value"><strong id="server-event-state">--</strong></div><div class="alert-mini"><span id="server-event-detail">Collector status</span></div><div class="card-foot"><span>System and Application</span><span id="server-alert-count" class="state">0 alerts</span></div></article>
+        </div>
+        <div class="server-detail-grid">
+          <section class="panel uptime-panel">
+            <div class="panel-heading"><div><h2>Configured service checks</h2><p>Only checks assigned to this server</p></div><span class="service-total" id="server-service-total">0</span></div>
+            <div id="server-service-list" class="service-list"><div class="empty-state">No checks configured for this server.</div></div>
+          </section>
+          <section class="panel uptime-panel">
+            <div class="panel-heading"><div><h2>Recent Windows events</h2><p>Warning and error signals reported by this host</p></div><span class="service-total" id="server-event-total">0</span></div>
+            <div id="server-event-list" class="server-event-list"><div class="empty-state">No recent events reported.</div></div>
+          </section>
+        </div>
+        <section class="panel alerts-panel">
+          <div class="panel-heading"><div><h2>Server incidents</h2><p>Alerts reported for this host</p></div><span class="feed-count" id="server-alert-total">0 EVENTS</span></div>
+          <div class="alert-list" id="server-alert-list"><div class="empty-state">No incidents reported for this server.</div></div>
+        </section>
+      </section>
       <footer><span><b>◈</b> Infrastructure Sentinel <span class="footer-divider">·</span> Monitoring with foresight</span><span>Signals reflect configured targets on <b id="footer-host">this host</b></span></footer>
     </section>
   </main>

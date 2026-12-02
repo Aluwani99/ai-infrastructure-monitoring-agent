@@ -225,6 +225,7 @@ class Monitor:
             "Level=1,2; StartTime=(Get-Date).AddMinutes(-5)} -MaxEvents 20 "
             "-ErrorAction SilentlyContinue; $events | Select-Object -Property "
             "@{n='id';e={$_.RecordId}},@{n='level';e={$_.LevelDisplayName}},"
+            "@{n='time_created';e={$_.TimeCreated.ToString('o')}},"
             "@{n='source';e={$_.ProviderName}},@{n='message';e={$_.Message}} | ConvertTo-Json -Compress"
         )
         try:

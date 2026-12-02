@@ -58,7 +58,7 @@ Use a unique `AGENT_ID` per host. Keep the token secret and send reports over HT
 py -m app.agent
 ```
 
-Run the agent under an appropriate Windows service manager or Task Scheduler startup task for continuous collection. The dashboard lists each reporting server, its heartbeat, CPU/memory, Windows event-log collection state, configured probes, and alerts. Agents that miss three polling intervals (at least 90 seconds) appear offline. The central server only accepts reports when `AGENT_INGEST_TOKEN` is configured.
+Run the agent under an appropriate Windows service manager or Task Scheduler startup task for continuous collection. The dashboard links each reporting server to its own workspace page, with host-specific CPU, memory, disk, event-log state, probes, and alerts. No charts are shown. Agents that miss three polling intervals (at least 90 seconds) appear offline. The central server only accepts reports when `AGENT_INGEST_TOKEN` is configured.
 
 The collector also runs on non-Windows systems for host metrics and configured HTTP/TCP/process checks. Windows event-log collection is Windows-only. Event access depends on the account running the service and PowerShell availability.
 
